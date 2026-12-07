@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-wide.webp" media="(min-width: 768px)">
 <link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width: 767px)">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body class="is-loading">
 
@@ -40,7 +40,7 @@
 <header class="header" id="header">
   <div class="container header__row">
     <a href="#top" class="header__logo" aria-label="Анастасия Кравченко — на главную">
-      <span class="header__logo-mark">АК</span>
+      <span class="header__logo-mark"><!--LOGO--></span>
     </a>
     <nav class="header__nav" aria-label="Основное меню">
       <a href="#about">Обо мне</a>
@@ -94,9 +94,9 @@
       <svg viewBox="0 0 59 34" fill="none"><path d="M57.98.14C54.97 10.67 44.94 17.75 33.45 22.31 21.99 26.86 9.21 28.85.95 29.28M3.6 25.97.6 29.31l3.35 3.01" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
   <div class="container hero__content">
-    <h1 class="hero__title reveal">Помогаю разобраться в себе, справиться с тревогой, кризисами, чтобы вы могли чувствовать больше уверенности и спокойствия в жизни</h1>
-    <p class="hero__text reveal" style="--d:.1s">Онлайн-консультации в безопасном<br> и поддерживающем пространстве.</p>
-    <a href="#" class="btn btn--blue reveal" style="--d:.2s" data-book="Индивидуальная консультация" data-price="3500">Записаться на консультацию</a>
+    <h1 class="hero__title hero-in">Помогаю справиться с&nbsp;тревогой и&nbsp;вернуть уверенность в&nbsp;себе</h1>
+    <p class="hero__text hero-in" style="--d:.12s">Онлайн-консультации в безопасном<br> и поддерживающем пространстве.</p>
+    <a href="#" class="btn btn--blue hero-in" style="--d:.24s" data-book="Индивидуальная консультация" data-price="3500">Записаться на консультацию</a>
   </div>
 </section>
 
@@ -180,7 +180,7 @@
   <div class="container formats__layout">
     <div class="formats__aside">
       <h2 class="title reveal">Форматы<br> работы</h2>
-      <p class="formats__hint reveal">Нажмите <span class="i-dot">i</span>, чтобы узнать подробности об услуге</p>
+      <p class="formats__hint reveal">Нажмите <span class="i-dot"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M10 9v5"/><circle class="dot" cx="10" cy="6" r="1.1"/></svg></span>, чтобы узнать подробности об услуге</p>
     </div>
 
     <div class="formats__main">
@@ -280,7 +280,11 @@
 <!-- ПОДВАЛ -->
 <footer class="footer" id="contacts">
   <div class="container footer__grid">
-    <div class="fcard fcard--plum">
+    <div class="fcard fcard--photo">
+      <picture class="fcard__bg" aria-hidden="true">
+        <source srcset="img/footer.webp" type="image/webp">
+        <img src="img/footer.jpg" alt="" width="817" height="1089" loading="lazy">
+      </picture>
       <span class="fcard__label">Соцсети</span>
       <a href="https://t.me/anasteysha_kravchenko" target="_blank" rel="noopener">Telegram <i>↗</i></a>
       <a href="https://www.instagram.com/anasteysha.kravchenko/" target="_blank" rel="noopener">Instagram* <i>↗</i></a>
@@ -329,6 +333,6 @@
   <button class="btn btn--plum btn--sm" id="cookieOk">Хорошо</button>
 </div>
 
-<script src="js/main.js?v=1" defer></script>
+<script src="js/main.js?v=2" defer></script>
 </body>
 </html>

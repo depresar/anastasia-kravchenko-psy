@@ -41,7 +41,7 @@ PAGE = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="docs.css">
 </head><body>
-<header class="dh"><a href="../" class="dh__back">← На главную</a><span class="dh__mark">АК</span></header>
+<header class="dh"><a href="../" class="dh__back">← На главную</a><span class="dh__mark">{LOGO}</span></header>
 <main class="doc">
 <p class="doc__meta">{meta}</p>
 <h1>{title}</h1>
@@ -50,6 +50,8 @@ PAGE = """<!doctype html>
 </main>
 <footer class="df">© <script>document.write(new Date().getFullYear())</script> Анастасия Кравченко · <a href="offer.html">Оферта</a> · <a href="privacy.html">Политика конфиденциальности</a> · <a href="consent.html">Согласие на обработку ПД</a></footer>
 </body></html>"""
+
+PAGE = PAGE.replace("{LOGO}", (ROOT / "src/logo.svg.html").read_text(encoding="utf-8").strip())
 
 def lines(name):
     return (L / f"{name}.txt").read_text(encoding="utf-8").splitlines()

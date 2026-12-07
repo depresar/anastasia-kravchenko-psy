@@ -85,7 +85,6 @@
   const orbit = $('#orbit');
   const photo = $('#orbitPhoto');
   const items = $$('#orbitItems li');
-  const desktopOrbit = matchMedia('(min-width: 961px)');
   let cur = 0, target = 0, raf = 0;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => 1 - Math.pow(1 - t, 3);
@@ -102,11 +101,14 @@
     photo.style.setProperty('--pi', (1.22 - 0.22 * a).toFixed(4));
     const ring = ease(clamp((p - 0.08) / 0.72));
     orbit.style.setProperty('--ring', (1 - ring).toFixed(4));
+    const ks = items.map((li, i) => ease(clamp((p - (0.1 + i * 0.13)) / 0.1)));
     items.forEach((li, i) => {
-      const start = 0.1 + i * 0.115;
-      const k = ease(clamp((p - start) / 0.12));
+      const k = ks[i];
       li.style.setProperty('--s', k.toFixed(3));
       li.style.setProperty('--o', k.toFixed(3));
+      // для мобильной версии: виден только текущий пункт (плавная смена)
+      const m = clamp(k * 2 - 1) * (i < items.length - 1 ? clamp(1 - ks[i + 1] * 2) : 1);
+      li.style.setProperty('--m', m.toFixed(3));
     });
   };
   const loop = () => {
@@ -116,18 +118,13 @@
     raf = cur !== target ? requestAnimationFrame(loop) : 0;
   };
   const onOrbitScroll = () => {
-    if (!desktopOrbit.matches) return;
     readTarget();
     if (reduce) { paint(1); return; }
     if (!raf) raf = requestAnimationFrame(loop);
   };
-  const resetOrbit = () => {
-    if (desktopOrbit.matches) onOrbitScroll();
-    else { [photo, orbit, ...items].forEach(el => el.removeAttribute('style')); items.forEach((li, i) => li.style.setProperty('--a', [-60, 0, 60, 120, 180, 240][i] + 'deg')); }
-  };
   addEventListener('scroll', onOrbitScroll, { passive: true });
-  desktopOrbit.addEventListener('change', resetOrbit);
-  resetOrbit();
+  addEventListener('resize', onOrbitScroll);
+  onOrbitScroll();
 
   /* ---------- параллакс текстуры ---------- */
   const tex = $('#texture'), reqSec = $('#requests');
@@ -196,16 +193,15 @@
     if (c.hasAttribute('data-copy-only')) e.preventDefault();
   });
 
-  /* ---------- «подробнее»: поповер при наведении + модалка по клику ---------- */
+  /* ---------- «подробнее»: только по нажатию ----------
+     компьютер — карточка рядом с кнопкой (i), телефон — модальное окно */
   const pop = document.createElement('div');
-  pop.className = 'pop'; pop.setAttribute('role', 'tooltip');
+  pop.className = 'pop'; pop.setAttribute('role', 'dialog');
   document.body.appendChild(pop);
-  let popFor = null, popTimer = 0;
-  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+  let popFor = null;
+  const desk = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
   const tpl = id => { const t = document.getElementById('info-' + id); return t ? t.innerHTML : ''; };
   function showPop(btn) {
-    clearTimeout(popTimer);
-    if (popFor === btn) return;
     popFor && popFor.setAttribute('aria-expanded', 'false');
     popFor = btn; btn.setAttribute('aria-expanded', 'true');
     pop.innerHTML = tpl(btn.dataset.info);
@@ -223,21 +219,16 @@
     popFor && popFor.setAttribute('aria-expanded', 'false');
     popFor = null;
   }
-  const hideSoon = () => { clearTimeout(popTimer); popTimer = setTimeout(hidePop, 160); };
-  $$('.info-btn').forEach(btn => {
-    btn.setAttribute('aria-expanded', 'false');
-    btn.addEventListener('mouseenter', () => canHover.matches && showPop(btn));
-    btn.addEventListener('mouseleave', hideSoon);
-    btn.addEventListener('focus', () => canHover.matches && showPop(btn));
-    btn.addEventListener('blur', hideSoon);
-  });
-  pop.addEventListener('mouseenter', () => clearTimeout(popTimer));
-  pop.addEventListener('mouseleave', hideSoon);
+  $$('.info-btn').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
   addEventListener('scroll', () => popFor && hidePop(), { passive: true });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-info]');
-    if (!b) return;
+    if (!b) { if (popFor && !e.target.closest('.pop')) hidePop(); return; }
     e.preventDefault();
+    if (b.classList.contains('info-btn') && desk.matches) {
+      if (popFor === b) hidePop(); else showPop(b);
+      return;
+    }
     const row = b.closest('.svc, .mini');
     const book = row && row.querySelector('[data-book]');
     const extra = book ? `<div class="modal__actions"><a href="#" class="btn btn--plum" data-book="${book.dataset.book.replace(/"/g, '&quot;')}" data-price="${book.dataset.price}">Записаться</a></div>` : '';

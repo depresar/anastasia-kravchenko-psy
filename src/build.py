@@ -192,7 +192,7 @@ def svc_html(s, delay):
         </div>
         <span class="svc__price">{price(s["price"])}</span>
         <div class="svc__actions">
-          <button class="info-btn" data-info="{s["id"]}" aria-label="Подробнее: {a}"><span>i</span></button>
+          <button class="info-btn" data-info="{s["id"]}" aria-label="Подробнее: {a}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M10 9v5"/><circle class="dot" cx="10" cy="6" r="1.1"/></svg></button>
           <a href="#" class="btn btn--plum btn--sm" data-book="{a}" data-price="{s["price"]}">Записаться</a>
         </div>
         <template id="info-{s["id"]}"><h3>{s["name"]}</h3>{s["info"]}</template>
@@ -251,6 +251,7 @@ def build():
         tpl.replace("<!--SERVICES-->", "".join(parts))
         .replace("<!--DIPLOMAS-->", dips)
         .replace("<!--PRELOADER-->", pre)
+        .replace("<!--LOGO-->", (SRC / "logo.svg.html").read_text(encoding="utf-8").strip())
     )
     (ROOT / "index.html").write_text(out, encoding="utf-8")
     print("index.html собран:", len(out) // 1024, "KB")
