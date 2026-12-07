@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Психолог Анастасия Кравченко — помощь в кризисных ситуациях</title>
+<meta name="description" content="Квалифицированная психологическая помощь онлайн. Работа с тревогой, самооценкой, отношениями и выгоранием. Индивидуальный подход и полная конфиденциальность.">
+<meta name="theme-color" content="#fff7f0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Психолог Анастасия Кравченко">
+<meta property="og:description" content="Онлайн-консультации в безопасном и поддерживающем пространстве.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="preload" href="fonts/NeutralFace-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-wide.webp" media="(min-width: 768px)">
+<link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width: 767px)">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body class="is-loading">
+
+<!-- ПРЕЛОАДЕР -->
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre__inner">
+    <!--PRELOADER-->
+    <span class="pre__line"></span>
+  </div>
+</div>
+
+<!-- ПРОГРЕСС СКРОЛЛА -->
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- ШАПКА -->
+<header class="header" id="header">
+  <div class="container header__row">
+    <a href="#top" class="header__logo" aria-label="Анастасия Кравченко — на главную">
+      <span class="header__logo-mark">АК</span>
+    </a>
+    <nav class="header__nav" aria-label="Основное меню">
+      <a href="#about">Обо мне</a>
+      <a href="#formats">Форматы работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#education">Дипломы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header__social">
+      <a href="https://t.me/anasteysha_kravchenko" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.instagram.com/anasteysha.kravchenko/" target="_blank" rel="noopener">Instagram*</a>
+      <a href="https://www.youtube.com/@anastasiya.kravchenko" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <button class="header__burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- МОБИЛЬНОЕ МЕНЮ -->
+<div class="mmenu" id="mobileMenu" hidden>
+  <nav class="mmenu__nav">
+    <a href="#about">Обо мне</a>
+    <a href="#formats">Форматы работы</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#education">Моё образование</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a class="btn btn--blue btn--wide" href="https://t.me/anasteysha_kravchenko" target="_blank" rel="noopener">Написать мне</a>
+  <div class="mmenu__social">
+    <a href="https://t.me/anasteysha_kravchenko" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://www.instagram.com/anasteysha.kravchenko/" target="_blank" rel="noopener">Instagram*</a>
+    <a href="https://www.youtube.com/@anastasiya.kravchenko" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- 1. ОБЛОЖКА -->
+<section class="hero">
+  <picture class="hero__bg">
+    <source media="(max-width: 767px)" srcset="img/hero-mobile.webp" type="image/webp">
+    <source media="(max-width: 767px)" srcset="img/hero-mobile.jpg">
+    <source srcset="img/hero-wide.webp" type="image/webp">
+    <img src="img/hero-wide.jpg" alt="Психолог Анастасия Кравченко в белом пиджаке" width="2560" height="1440" fetchpriority="high">
+  </picture>
+  <div class="hero__shade"></div>
+  <div class="hero__sign" aria-hidden="true">
+      <span>психолог</span>
+      <span>Анастасия Кравченко</span>
+      <svg viewBox="0 0 59 34" fill="none"><path d="M57.98.14C54.97 10.67 44.94 17.75 33.45 22.31 21.99 26.86 9.21 28.85.95 29.28M3.6 25.97.6 29.31l3.35 3.01" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  <div class="container hero__content">
+    <h1 class="hero__title reveal">Помогаю разобраться в себе, справиться с тревогой, кризисами, чтобы вы могли чувствовать больше уверенности и спокойствия в жизни</h1>
+    <p class="hero__text reveal" style="--d:.1s">Онлайн-консультации в безопасном<br> и поддерживающем пространстве.</p>
+    <a href="#" class="btn btn--blue reveal" style="--d:.2s" data-book="Индивидуальная консультация" data-price="3500">Записаться на консультацию</a>
+  </div>
+</section>
+
+<!-- 2. ОБО МНЕ -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about__head">
+      <span class="label reveal">[обо мне]</span>
+      <h2 class="title reveal">Меня зовут Анастасия Кравченко,<br> я интегративный психолог</h2>
+      <div class="about__lead reveal">
+        <p>Я помогаю людям лучше понимать себя, справляться с тревогой, переживать сложные жизненные периоды и находить внутреннюю опору.</p>
+        <p>В психологию меня привёл глубокий интерес к человеку и его внутреннему миру. Со временем этот интерес стал профессиональным путём: я получила психологическое образование и продолжаю развиваться в профессии.</p>
+        <p>Сейчас я веду частную практику и продолжаю обучение, расширяя свои знания и навыки работы с клиентами.</p>
+      </div>
+    </div>
+
+    <div class="about__cards">
+      <article class="card reveal">
+        <h3 class="card__title"><span class="scribble">Мой подход</span></h3>
+        <p>В своей работе я использую интегративный подход — это осознанное сочетание научно обоснованных методов, подобранных под конкретного человека и его запрос.</p>
+        <p>Такой подход позволяет гибко работать с разными ситуациями, подбирая наиболее эффективные инструменты. Это помогает не только справляться с симптомами, но и находить глубинные причины внутренних трудностей.</p>
+      </article>
+      <article class="card reveal" style="--d:.1s">
+        <h3 class="card__title"><span class="scribble scribble--wide">Как проходят консультации</span></h3>
+        <p>Я создаю безопасное и поддерживающее пространство, в котором можно спокойно говорить о своих чувствах, переживаниях и жизненных ситуациях.</p>
+        <p>Консультации проходят онлайн (Google Meet, Телемост, Zoom) в конфиденциальной и комфортной атмосфере.</p>
+      </article>
+    </div>
+    <a href="#" class="btn btn--blue btn--wide reveal" data-book="Индивидуальная консультация" data-price="3500">Записаться на консультацию</a>
+  </div>
+</section>
+
+<!-- 3. ПРИНЦИПЫ (анимация по скроллу) -->
+<section class="principles" id="principles">
+  <div class="principles__sticky">
+    <div class="container">
+      <h2 class="title title--center principles__title">Мои принципы работы</h2>
+      <div class="orbit" id="orbit">
+        <svg class="orbit__ring" viewBox="0 0 520 520" aria-hidden="true">
+          <circle class="orbit__track" cx="260" cy="260" r="258"/>
+          <circle class="orbit__draw" id="orbitDraw" cx="260" cy="260" r="258" pathLength="1"/>
+        </svg>
+        <div class="orbit__photo" id="orbitPhoto">
+          <picture>
+            <source srcset="img/principles.webp" type="image/webp">
+            <img src="img/principles.jpg" alt="Анастасия Кравченко" width="1100" height="1100" loading="lazy">
+          </picture>
+        </div>
+        <ul class="orbit__items" id="orbitItems">
+          <li style="--a:-60deg"><i></i><div><b>Конфиденциальность</b><span>Всё, что обсуждается на консультациях, остаётся строго между нами.</span></div></li>
+          <li style="--a:0deg"><i></i><div><b>Индивидуальный подход</b><span>Каждый человек уникален, поэтому я подбираю методы и инструменты с учётом его запроса и ситуации.</span></div></li>
+          <li style="--a:60deg"><i></i><div><b>Поддержка без осуждения</b><span>Вы можете свободно говорить о своих переживаниях, оставаясь собой.</span></div></li>
+          <li style="--a:120deg"><i></i><div><b>Фокус на глубинных причинах</b><span>Моя задача — не только помочь справиться с текущими трудностями, но и разобраться в их причинах, чтобы изменения были устойчивыми.</span></div></li>
+          <li style="--a:180deg"><i></i><div><b>Бережность и уважение к личным границам</b><span>Я не давлю и не навязываю решения. Работа строится в комфортном для клиента темпе.</span></div></li>
+          <li style="--a:240deg"><i></i><div><b>Безопасное пространство</b><span>Я создаю атмосферу доверия и уважения, где можно свободно говорить о своих переживаниях и чувствовать поддержку.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ЗАПРОСЫ -->
+<section class="requests section" id="requests">
+  <div class="requests__texture" aria-hidden="true"><span id="texture"></span></div>
+  <div class="container">
+    <h2 class="title title--center reveal">Я работаю<br> с такими запросами</h2>
+    <div class="requests__grid">
+      <div class="req reveal"><img src="img/icons/sun.svg" alt="" width="40" height="40"><p><b>Проблемы с самооценкой и уверенностью в себе:</b> низкая самооценка, страхи, сомнения в своих силах, трудности с выражением чувств и потребностей</p></div>
+      <div class="req reveal" style="--d:.08s"><img src="img/icons/storm.svg" alt="" width="40" height="40"><p><b>Психоэмоциональные проблемы:</b> стресс, тревожность, депрессия, психосоматические реакции</p></div>
+      <div class="req reveal" style="--d:.16s"><img src="img/icons/people.svg" alt="" width="40" height="40"><p><b>Трудности в отношениях:</b> конфликты в личной жизни (партнёрские, семейные, родительские), проблемы с коммуникацией, доверием и взаимопониманием</p></div>
+      <div class="req reveal"><img src="img/icons/heart.svg" alt="" width="40" height="40"><p><b>Переживание травм и утрат:</b> утраты, разводы, психологические травмы</p></div>
+      <div class="req reveal" style="--d:.08s"><img src="img/icons/compass.svg" alt="" width="40" height="40"><p><b>Трудности с адаптацией к жизни:</b> кризисы, потеря смысла жизни, переходные этапы (средний возраст, развод, потеря работы), поиск ценностей</p></div>
+      <div class="req reveal" style="--d:.16s"><img src="img/icons/case.svg" alt="" width="40" height="40"><p><b>Проблемы в профессиональной сфере:</b> стресс на работе, выгорание, трудности с карьерным ростом, поиск нового пути</p></div>
+    </div>
+    <div class="req req--format reveal"><img src="img/icons/video.svg" alt="" width="40" height="40"><p><b>Формат:</b> онлайн-консультации (Google Meet / Телемост), 60–90 минут</p></div>
+  </div>
+</section>
+
+<!-- 5. ФОРМАТЫ РАБОТЫ -->
+<section class="formats section" id="formats">
+  <div class="container formats__layout">
+    <div class="formats__aside">
+      <h2 class="title reveal">Форматы<br> работы</h2>
+      <p class="formats__hint reveal">Нажмите <span class="i-dot">i</span>, чтобы узнать подробности об услуге</p>
+    </div>
+
+    <div class="formats__main">
+      <!--SERVICES-->
+    </div>
+  </div>
+</section>
+
+<!-- 6. ОТЗЫВЫ -->
+<section class="reviews section" id="reviews">
+  <div class="container">
+    <div class="reviews__head">
+      <div>
+        <span class="label reveal">[отзывы]</span>
+        <p class="reviews__note reveal">*Отзывы размещены с разрешения клиентов.<br>Я бережно отношусь к конфиденциальности и личным границам каждого человека.</p>
+      </div>
+      <div class="slider-nav reveal">
+        <button class="round-btn" id="revPrev" aria-label="Предыдущий отзыв"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="round-btn" id="revNext" aria-label="Следующий отзыв"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="reviews__viewport" id="revViewport">
+      <div class="reviews__track" id="revTrack">
+        <article class="review">
+          <span class="review__q">“</span>
+          <div class="review__text">
+            <p>Настя, привет! Хочу поделиться обратной связью по поводу нашей сессии. Я специально подождала немного времени, чтобы посмотреть, какой будет эффект. Мы разбирали тему страха аварий: я сильно нервничаю, когда сижу на пассажирском сидении и не контролирую ситуацию. Раньше это вызывало постоянные всплески адреналина и напряжение в процессе поездки.</p>
+            <p>После сессии стало заметно легче: я стала проще отвлекаться, меньше отслеживаю действия водителя. Контроль всё ещё есть, но уровень тревоги ощутимо снизился. С большой благодарностью тебе, спасибо!</p>
+          </div>
+          <button class="review__more" hidden>Читать полностью</button>
+        </article>
+        <article class="review">
+          <span class="review__q">“</span>
+          <div class="review__text">
+            <p>Хочу поделиться тем состоянием, которое я проживала во время практики. Мне очень понравилось, как я себя чувствовала в этот момент. Я испытывала настоящую гордость за себя — за то, что смогла выйти из обиды, обвинений и претензий и прийти к состоянию принятия и понимания. Для меня это очень важно.</p>
+            <p>Сейчас я проживаю новый опыт, и будто бы получаю подтверждения извне. Как знаки от Вселенной о том, что со мной не просто всё в порядке, а что я действительно уникальна, достойна внимания, уважения и подарков — просто за то, что я есть, за то, что я делаю и как я это делаю.</p>
+            <p>После нашей сессии я пришла на работу, и начальница неожиданно подарила мне подарок — в знак благодарности за мою работу и за то, что я ответственно к ней отношусь. Она сказала, что такие качества либо есть у человека, либо их нет. И в этот момент я поймала себя на мысли, что это ещё одно подтверждение: я — тот человек, у которого это есть. И это как будто ещё один знак того, что я действительно иду в правильном направлении.</p>
+            <p>И тебе отдельное спасибо за то пространство, которое ты создаёшь. За то, что ты не осуждаешь и не обсуждаешь, а наоборот создаёшь безопасную атмосферу, где можно быть собой. Где можно проживать не только светлые, но и самые непростые моменты своей жизни.</p>
+          </div>
+          <button class="review__more" hidden>Читать полностью</button>
+        </article>
+        <article class="review">
+          <span class="review__q">“</span>
+          <div class="review__text">
+            <p>Настя, спасибо тебе за эту сессию. Для меня было очень ценно получить возможность просто выговориться, раскрыться и быть услышанной без оценок и обсуждений. В такой атмосфере появляется пространство, где можно по-настоящему встретиться с собой.</p>
+            <p>Мне было особенно интересно слушать, как ты рассказывала о практике йоги из внутреннего состояния. Эта мысль очень откликнулась — не делать через «надо», а искать своё внутреннее ощущение и опору в нём. Обязательно возьму это для себя на заметку и буду учиться больше прислушиваться к себе.</p>
+            <p>Очень откликнулась и тема мотивации. Твоя мысль о том, что если нет ответа на вопрос «зачем мне это и что я получу», то, возможно, сейчас просто не время — для меня оказалась очень поддерживающей и снимающей лишнее давление.</p>
+            <p>Сегодня, проговаривая многое о себе, я в очередной раз подсветила для себя, какой непростой путь уже прошла и какая большая внутренняя работа была проделана. Осознавать это — очень ценно и даже немного удивительно. И это действительно круто.</p>
+            <p>Для меня очень важна сама возможность говорить о том, что меня беспокоит, делиться своими ощущениями. Через это я многое начинаю лучше понимать о себе: что-то принимать, что-то осознавать, от чего-то, возможно, отказываться — и это тоже нормально.</p>
+            <p>У меня осталось ощущение, что ты пришла в мою жизнь в нужный момент, чтобы я ещё раз почувствовала и поняла: со мной всё в порядке.</p>
+          </div>
+          <button class="review__more" hidden>Читать полностью</button>
+        </article>
+      </div>
+    </div>
+    <div class="slider-dots" id="revDots"></div>
+  </div>
+</section>
+
+<!-- 7. ОБРАЗОВАНИЕ -->
+<section class="education section" id="education">
+  <div class="container">
+    <div class="education__head">
+      <div>
+        <span class="label reveal">[моё образование]</span>
+        <h2 class="title reveal">Дипломы и сертификаты</h2>
+      </div>
+      <div class="slider-nav reveal">
+        <button class="round-btn" id="eduPrev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="round-btn" id="eduNext" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="edu" id="eduTrack">
+      <!--DIPLOMAS-->
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="cta section">
+  <div class="container">
+    <div class="cta__box reveal">
+      <div class="requests__texture requests__texture--cta" aria-hidden="true"></div>
+      <span class="label">[первый шаг]</span>
+      <h2 class="title title--center">Готовы поговорить?</h2>
+      <p>Напишите мне в Telegram — отвечу, расскажу о формате работы и подберём удобное время для консультации.</p>
+      <div class="cta__btns">
+        <a href="#" class="btn btn--blue" data-book="Индивидуальная консультация" data-price="3500">Записаться на консультацию</a>
+        <a href="https://t.me/anasteysha_kravchenko" class="btn btn--ghost" target="_blank" rel="noopener">Задать вопрос</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="footer" id="contacts">
+  <div class="container footer__grid">
+    <div class="fcard fcard--plum">
+      <span class="fcard__label">Соцсети</span>
+      <a href="https://t.me/anasteysha_kravchenko" target="_blank" rel="noopener">Telegram <i>↗</i></a>
+      <a href="https://www.instagram.com/anasteysha.kravchenko/" target="_blank" rel="noopener">Instagram* <i>↗</i></a>
+      <a href="https://www.youtube.com/@anastasiya.kravchenko" target="_blank" rel="noopener">YouTube <i>↗</i></a>
+      <p class="fcard__meta">*Компания Meta Platforms Inc., владеющая социальными сетями Facebook и Instagram, по решению суда от 21.03.2022 признана экстремистской организацией, её деятельность на территории России запрещена.</p>
+    </div>
+    <div class="fcard fcard--sand">
+      <span class="fcard__label">Навигация</span>
+      <a href="#about">Обо мне</a>
+      <a href="#formats">Форматы работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#education">Дипломы</a>
+    </div>
+    <div class="fcard fcard--blue">
+      <span class="fcard__label">Контакты</span>
+      <a class="fcard__big" href="tel:+79785689007">+7 (978) 568-90-07</a>
+      <a class="fcard__big" href="mailto:gorelik.a99@mail.ru">gorelik.a99@mail.ru</a>
+      <div class="fcard__docs">
+        <a href="docs/offer.html">Договор оферты</a>
+        <a href="docs/consent.html">Согласие на обработку персональных данных</a>
+        <a href="docs/privacy.html">Политика конфиденциальности</a>
+        <span>© <span id="year">2026</span> Анастасия Кравченко. Все права защищены.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- КНОПКА НАВЕРХ -->
+<button class="totop" id="toTop" aria-label="Наверх">
+  <svg class="totop__ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" pathLength="1"/></svg>
+  <svg class="totop__arrow" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ПОПАП: ПОДРОБНЕЕ / ЗАПИСЬ / ДИПЛОМ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__overlay" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- COOKIE -->
+<div class="cookie" id="cookie" hidden>
+  <p>Сайт использует файлы cookie, чтобы вам было удобнее им пользоваться. Подробнее — в <a href="docs/privacy.html">политике конфиденциальности</a>.</p>
+  <button class="btn btn--plum btn--sm" id="cookieOk">Хорошо</button>
+</div>
+
+<script src="js/main.js?v=1" defer></script>
+</body>
+</html>
