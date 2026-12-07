@@ -376,6 +376,7 @@ body.is-ready .hero-in{opacity:1;transform:none}
   .orbit__items span{font-size:13.5px}
 }
 @media (max-width:767px){
+  .pre__inner{width:min(230px,58vw)}
   body{font-size:15px}
   .hero{min-height:max(560px,100svh);border-radius:0 0 24px 24px}
   .hero__bg img{object-position:50% 0%}
