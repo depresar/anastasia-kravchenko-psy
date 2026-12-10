@@ -200,6 +200,11 @@ def svc_html(s, delay):
 
 
 def build():
+    # С появлением редактора (/admin/) index.html — главный источник: его правит Анастасия.
+    # Пересборка из шаблона затёрла бы её правки, поэтому без --force не запускаем.
+    import sys
+    if "data-e=" in (ROOT / "index.html").read_text(encoding="utf-8") and "--force" not in sys.argv:
+        sys.exit("index.html теперь редактируется через /admin/. Меняйте index.html напрямую (или запустите с --force, если точно нужно).")
     parts = []
     for gi, g in enumerate(GROUPS):
         rows = "".join(svc_html(s, i * 0.05) for i, s in enumerate(g["items"]))

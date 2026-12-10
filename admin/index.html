@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Редактор сайта</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+@font-face{font-family:"Caveat";src:url(../fonts/Caveat-Regular.woff2) format("woff2");font-display:swap}
+:root{
+  --bg:#fff7f0;--sand:#ece3dc;--plum:#4b3d47;--plum-2:#3a2f37;--ink:#212121;--muted:#6f6469;
+  --blue:#81b0ff;--blue-2:#6c9ff5;--blue-soft:#d2def2;--line:rgba(75,61,71,.14);--ok:#3f9a6b;--warn:#d9972b;--err:#c4453a;
+  --stage:#e9e2dc;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--stage);color:var(--ink);font:400 14px/1.5 "Inter",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--plum);color:var(--bg);font:400 19px/1 "Caveat",cursive;flex:none}
+
+/* ---------- вход ---------- */
+.login{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:var(--bg);overflow:auto}
+.login__card{width:min(420px,100%);background:#fff;border-radius:22px;padding:32px 28px;box-shadow:0 30px 60px -30px rgba(58,47,55,.35)}
+.login__card .mark{width:44px;height:44px;font-size:24px;border-radius:13px;margin-bottom:18px}
+.login h1{font-size:20px;line-height:1.25;margin:0 0 6px}
+.login p{color:var(--muted);margin:0 0 20px}
+.field{display:block;width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg);outline:none;transition:border-color .2s}
+.field:focus{border-color:var(--blue-2)}
+.login .btn{width:100%;margin-top:12px}
+.login__err{color:var(--err);font-size:13px;min-height:20px;margin-top:10px}
+.login details{margin-top:8px;font-size:13px;color:var(--muted)}
+.login summary{cursor:pointer;color:var(--plum)}
+.login ol{padding-left:18px;margin:10px 0 0}
+.login li{margin:4px 0}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:11px;font-weight:500;font-size:13px;white-space:nowrap;transition:background-color .2s,opacity .2s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn--primary{background:var(--blue);color:#fff}
+.btn--primary:hover{background:var(--blue-2)}
+.btn--primary:disabled{opacity:.45;cursor:default;transform:none}
+.btn--ghost{border:1px solid var(--line);background:#fff}
+.btn--ghost:hover{background:var(--bg)}
+.btn--ghost:disabled{opacity:.45;cursor:default}
+.icon-btn{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px}
+.icon-btn:hover{background:var(--bg)}
+
+/* ---------- верхняя панель ---------- */
+.app{display:flex;flex-direction:column;height:100%}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);flex:none;position:relative;z-index:5}
+.bar__title{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.bar__title small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;margin:0 auto}
+.seg button{height:32px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:7px;transition:background-color .2s,color .2s}
+.seg button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.seg button.is-on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(58,47,55,.15)}
+.bar__right{display:flex;align-items:center;gap:8px}
+.status{font-size:12.5px;color:var(--muted);margin-right:4px;white-space:nowrap}
+.status b{color:var(--warn);font-weight:600}
+.menu{position:relative}
+.menu__pop{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border-radius:14px;box-shadow:0 20px 40px -16px rgba(58,47,55,.35);padding:6px;min-width:220px}
+.menu__pop a,.menu__pop button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:13.5px}
+.menu__pop a:hover,.menu__pop button:hover{background:var(--bg)}
+
+.hint{flex:none;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:8px 16px;font-size:12.5px;color:var(--muted);background:var(--bg);border-bottom:1px solid var(--line)}
+.hint span{display:inline-flex;align-items:center;gap:6px}
+.hint i{width:7px;height:7px;border-radius:50%;background:var(--blue-2);display:inline-block}
+
+/* ---------- сцена с сайтом ---------- */
+.stage{flex:1;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+.frame{position:relative;transform-origin:0 0;flex:none}
+.frame iframe{display:block;border:0;background:#fff7f0;transform-origin:0 0}
+.stage.is-mob{padding-top:16px}
+.stage.is-mob .frame{border-radius:34px;box-shadow:0 0 0 10px #2b2428,0 30px 70px -20px rgba(0,0,0,.45);overflow:hidden}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);background:var(--stage)}
+.spin{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--plum);animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- окно редактирования описания ---------- */
+.dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(33,28,31,.5)}
+.dlg__box{width:min(620px,100%);max-height:calc(100% - 32px);display:flex;flex-direction:column;background:var(--bg);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.dlg__head{padding:18px 22px 10px;font-weight:600}
+.dlg__head small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.dlg__body{flex:1;overflow:auto;margin:0 12px;padding:14px 14px 18px;background:#fff;border-radius:14px;outline:2px solid transparent;font-size:14px;line-height:1.6;color:#3b3538}
+.dlg__body:focus{outline-color:var(--blue-2)}
+.dlg__body h3{font-size:17px;margin:0 0 12px;color:var(--ink)}
+.dlg__body h5{font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px;color:var(--ink)}
+.dlg__body p{margin:0 0 10px}
+.dlg__body ul{margin:0 0 10px;padding-left:20px}
+.dlg__body dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.dlg__body dt{font-weight:600;color:var(--ink)}
+.dlg__body dd{margin:0}
+.dlg__body blockquote{margin:0 0 10px;padding-left:12px;border-left:2px solid var(--blue)}
+.dlg__foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px 18px}
+
+/* ---------- уведомления ---------- */
+.toast{position:fixed;left:50%;bottom:22px;z-index:30;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:14px;padding:13px 18px;font-size:13.5px;max-width:min(520px,calc(100vw - 32px));box-shadow:0 20px 40px -14px rgba(0,0,0,.4);transition:opacity .3s,transform .35s cubic-bezier(.16,1,.3,1)}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+.toast.is-err{background:var(--err)}
+.busy{position:fixed;inset:0;z-index:25;display:grid;place-items:center;background:rgba(255,247,240,.82);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);text-align:center;font-weight:500}
+.busy small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+
+@media (max-width:860px){
+  .stage.is-mob{padding-top:0}
+  .stage.is-mob .frame{border-radius:0;box-shadow:none}
+  .bar{flex-wrap:wrap;gap:8px 10px;padding:8px 10px}
+  .bar__title small{display:none}
+  .seg{order:3;margin:0;flex:1;justify-content:center}
+  .seg button{flex:1;justify-content:center}
+  .bar__right{margin-left:auto}
+  .status{display:none}
+  .hint{display:none}
+  .btn{padding:0 14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ВХОД -->
+<div class="login" id="login" hidden>
+  <form class="login__card" id="loginForm">
+    <div class="mark">АК</div>
+    <h1>Редактор сайта</h1>
+    <p>Введите ключ доступа. Его нужно ввести один раз — браузер его запомнит.</p>
+    <input class="field" id="token" type="password" autocomplete="current-password" placeholder="github_pat_…" required>
+    <button class="btn btn--primary" type="submit" id="loginBtn">Войти</button>
+    <div class="login__err" id="loginErr" aria-live="polite"></div>
+    <details>
+      <summary>Где взять ключ?</summary>
+      <ol>
+        <li>Ключ выдаёт разработчик сайта (он создаётся в GitHub).</li>
+        <li>Не пересылайте его другим людям: с ним можно менять сайт.</li>
+      </ol>
+    </details>
+  </form>
+</div>
+
+<!-- РЕДАКТОР -->
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <div class="bar__title"><span class="mark">АК</span><div>Редактор сайта<small>изменения видны только вам, пока не нажмёте «Опубликовать»</small></div></div>
+    <div class="seg" role="tablist" aria-label="Версия сайта">
+      <button class="is-on" data-mode="desk" role="tab"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Компьютер</button>
+      <button data-mode="mob" role="tab"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Телефон</button>
+    </div>
+    <div class="bar__right">
+      <span class="status" id="status">Нет изменений</span>
+      <button class="icon-btn" id="boldBtn" title="Сделать выделенный текст жирным" aria-label="Жирный">Ж</button>
+      <button class="btn btn--ghost" id="resetBtn" disabled>Сбросить</button>
+      <button class="btn btn--primary" id="publishBtn" disabled>Опубликовать</button>
+      <div class="menu">
+        <button class="icon-btn" id="menuBtn" aria-label="Ещё" aria-expanded="false">⋯</button>
+        <div class="menu__pop" id="menuPop" hidden>
+          <a id="openSite" href="../" target="_blank" rel="noopener">Открыть сайт ↗</a>
+          <button id="logoutBtn">Выйти из редактора</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="hint">
+    <span><i></i>Нажмите на текст — и печатайте</span>
+    <span><i></i>Нажмите на фото — чтобы заменить</span>
+    <span><i></i>Кнопка (i) или «Подробнее» — правка описания услуги</span>
+  </div>
+  <main class="stage" id="stage">
+    <div class="frame" id="frame"><iframe id="site" title="Сайт"></iframe></div>
+    <div class="loading" id="loading"><div><div class="spin"></div>Загружаю сайт…</div></div>
+  </main>
+</div>
+
+<!-- ОПИСАНИЕ УСЛУГИ -->
+<div class="dlg" id="dlg" hidden>
+  <div class="dlg__box" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dlg__head" id="dlgTitle">Описание услуги<small>Это текст, который открывается по кнопке (i) или «Подробнее»</small></div>
+    <div class="dlg__body" id="dlgBody" contenteditable="true" spellcheck="true"></div>
+    <div class="dlg__foot"><button class="btn btn--ghost" id="dlgCancel">Отмена</button><button class="btn btn--primary" id="dlgOk">Готово</button></div>
+  </div>
+</div>
+
+<input type="file" id="file" accept="image/*" hidden>
+<div class="busy" id="busy" hidden><div><div class="spin"></div><span id="busyText">Публикую…</span><small>Не закрывайте страницу</small></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  /* ===== настройки ===== */
+  const CFG = { owner: 'depresar', repo: 'anastasia-kravchenko-psy', branch: 'claude/site-v1', file: 'index.html' };
+  const API = `https://api.github.com/repos/${CFG.owner}/${CFG.repo}`;
+  const SITE = new URL('../', location.href).href;
+  const TOKEN_KEY = 'ak-editor-token';
+
+  const $ = s => document.querySelector(s);
+  const iframe = $('#site'), frame = $('#frame'), stage = $('#stage');
+  let token = '';
+  try { token = localStorage.getItem(TOKEN_KEY) || ''; } catch (_) {}
+  let mode = 'desk';
+  let fd = null, fw = null; // документ и окно сайта в iframe
+
+  /* правки */
+  const textEdits = new Map(); // data-e -> элемент в iframe
+  const infoEdits = new Map(); // id услуги -> html описания
+  const imgEdits = new Map();  // исходное имя файла -> { path, blob, url }
+
+  /* ===== GitHub API ===== */
+  async function gh(path, opts = {}) {
+    const r = await fetch(API + path, {
+      ...opts, cache: 'no-store',
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) },
+    });
+    if (r.status === 401) { logout('Ключ не подошёл или истёк срок его действия. Введите новый.'); throw new Error('401'); }
+    if (!r.ok) throw new Error(r.status + ': ' + (await r.text()).slice(0, 300));
+    return r;
+  }
+  const ghJson = async (path, opts) => (await gh(path, opts)).json();
+  const post = (path, body, method = 'POST') => ghJson(path, { method, body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
+  const loadSource = async () => (await gh(`/contents/${CFG.file}?ref=${encodeURIComponent(CFG.branch)}`, { headers: { Accept: 'application/vnd.github.raw' } })).text();
+
+  /* ===== вход / выход ===== */
+  function showLogin(msg = '') {
+    $('#app').hidden = true; $('#login').hidden = false;
+    $('#loginErr').textContent = msg; $('#token').focus();
+  }
+  function logout(msg) {
+    token = '';
+    try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+    showLogin(msg || '');
+  }
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = $('#token').value.trim();
+    if (!t) return;
+    $('#loginBtn').disabled = true; $('#loginErr').textContent = 'Проверяю…';
+    token = t;
+    try {
+      const repo = await ghJson('');
+      if (repo.permissions && repo.permissions.push === false) throw new Error('nopush');
+      try { localStorage.setItem(TOKEN_KEY, t); } catch (_) {}
+      $('#loginErr').textContent = '';
+      start();
+    } catch (err) {
+      if (err.message !== '401') $('#loginErr').textContent = err.message === 'nopush' ? 'У этого ключа нет права менять сайт.' : 'Не получилось войти: проверьте ключ и интернет.';
+    } finally { $('#loginBtn').disabled = false; }
+  });
+  $('#logoutBtn').addEventListener('click', () => {
+    if (count() && !confirm('Есть неопубликованные изменения. Выйти без сохранения?')) return;
+    clearEdits(); logout('Вы вышли из редактора.');
+  });
+  const menuPop = $('#menuPop');
+  $('#menuBtn').addEventListener('click', e => { e.stopPropagation(); menuPop.hidden = !menuPop.hidden; $('#menuBtn').setAttribute('aria-expanded', String(!menuPop.hidden)); });
+  document.addEventListener('click', () => { menuPop.hidden = true; });
+
+  /* ===== загрузка сайта в редактор ===== */
+  async function start() {
+    $('#login').hidden = true; $('#app').hidden = false;
+    $('#loading').hidden = false;
+    layout();
+    try {
+      const html = await loadSource();
+      iframe.onload = setupFrame;
+      iframe.srcdoc = html.replace(/<head([^>]*)>/i, `<head$1><base href="${SITE}">`);
+    } catch (err) {
+      if (err.message !== '401') toast('Не удалось загрузить сайт: ' + err.message, true);
+    }
+  }
+
+  const FRAME_CSS = `
+    .pre,#cookie{display:none!important}
+    body.is-loading{overflow:auto!important;overflow-x:hidden!important}
+    .reveal,.hero-in{opacity:1!important;transform:none!important}
+    .hero__sign{opacity:1!important}
+    .hero__shade,.fcard__bg::after{pointer-events:none}
+    [data-e]{border-radius:4px;outline:1px dashed transparent;outline-offset:3px;transition:outline-color .2s,background-color .2s;cursor:text}
+    [data-e]:hover{outline-color:rgba(108,159,245,.75)}
+    [data-e]:focus{outline:2px solid #6c9ff5;outline-offset:3px}
+    [data-e].ak-dirty:not(:focus){outline:1.5px dashed #d9972b}
+    img.ak-hover{outline:3px solid #6c9ff5!important;outline-offset:-3px;cursor:pointer;filter:brightness(.9)}
+    .ak-badge{position:fixed;z-index:9999;pointer-events:none;background:#212121;color:#fff;font:500 12px/1 Inter,Arial,sans-serif;padding:8px 11px;border-radius:9px;white-space:nowrap;transform:translate(14px,14px);box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+  `;
+
+  function setupFrame() {
+    fd = iframe.contentDocument; fw = iframe.contentWindow;
+    const st = fd.createElement('style'); st.textContent = FRAME_CSS; fd.head.appendChild(st);
+    fd.querySelectorAll('[data-e]').forEach(el => { el.setAttribute('contenteditable', 'true'); el.spellcheck = true; });
+    const badge = fd.createElement('div'); badge.className = 'ak-badge'; badge.textContent = 'Нажмите, чтобы заменить фото'; badge.hidden = true; fd.body.appendChild(badge);
+
+    // клики: ссылки и кнопки записи не срабатывают, (i) открывает правку описания, фото — замену
+    fw.addEventListener('click', e => {
+      const t = e.target;
+      const info = t.closest('[data-info]');
+      if (info) { e.preventDefault(); e.stopImmediatePropagation(); openInfo(info.dataset.info); return; }
+      const ed = t.closest('[data-e]');
+      const a = t.closest('a');
+      if (a) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        const h = a.getAttribute('href') || '';
+        if (!ed && h.length > 1 && h[0] === '#') { const target = fd.querySelector(h); if (target) target.scrollIntoView({ behavior: 'smooth' }); }
+        return;
+      }
+      if (t.closest('[data-book]')) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+      if (ed) return;
+      const img = imgAt(e.clientX, e.clientY);
+      if (img) { e.preventDefault(); e.stopImmediatePropagation(); pickImage(img); }
+    }, true);
+
+    fd.addEventListener('input', e => {
+      const el = e.target.closest && e.target.closest('[data-e]');
+      if (!el) return;
+      textEdits.set(el.dataset.e, el); el.classList.add('ak-dirty'); update();
+    });
+    fd.addEventListener('keydown', e => {
+      if (!e.target.closest || !e.target.closest('[data-e]')) return;
+      if (e.key === 'Enter') { e.preventDefault(); fd.execCommand('insertLineBreak'); }
+      e.stopPropagation();
+    }, true);
+    fd.addEventListener('paste', e => {
+      if (!e.target.closest || !e.target.closest('[data-e]')) return;
+      e.preventDefault();
+      const text = (e.clipboardData || fw.clipboardData).getData('text/plain').replace(/\r/g, '');
+      fd.execCommand('insertText', false, text);
+    });
+    fd.addEventListener('drop', e => { if (e.target.closest && e.target.closest('[data-e]')) e.preventDefault(); }, true);
+
+    // подсветка фото под курсором
+    let hovered = null, raf = 0, mx = 0, my = 0;
+    fd.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      if (raf) return;
+      raf = fw.requestAnimationFrame(() => {
+        raf = 0;
+        const overText = fd.elementFromPoint(mx, my);
+        const img = overText && overText.closest('[data-e],a,button,[data-info]') ? null : imgAt(mx, my);
+        if (img !== hovered) { if (hovered) hovered.classList.remove('ak-hover'); hovered = img; if (img) img.classList.add('ak-hover'); }
+        badge.hidden = !img;
+        if (img) { badge.style.left = mx + 'px'; badge.style.top = my + 'px'; }
+      });
+    });
+    fd.addEventListener('mouseleave', () => { if (hovered) hovered.classList.remove('ak-hover'); hovered = null; badge.hidden = true; });
+
+    // показываем заменённые, но ещё не опубликованные фото
+    for (const [base, ed] of imgEdits) swapPreview(base, ed.url);
+    textEdits.forEach((_, id) => { const el = fd.querySelector(`[data-e="${id}"]`); if (el) textEdits.set(id, el); });
+
+    $('#loading').hidden = true;
+    update();
+  }
+
+  function imgAt(x, y) {
+    for (const el of fd.elementsFromPoint(x, y)) {
+      if (el.matches('img[data-i]')) return el;
+      if (el.matches('.modal__box,.pop')) return null;
+    }
+    return null;
+  }
+
+  /* ===== фото ===== */
+  const fileOf = u => decodeURIComponent((u || '').split(/[?#]/)[0].split('/').pop() || '');
+  const baseOf = u => fileOf(u).replace(/\.[a-z0-9]+$/i, '');
+  function originalBase(img) {
+    const cur = img.currentSrc || img.src;
+    for (const [base, ed] of imgEdits) if (ed.url === cur) return base;
+    return baseOf(cur);
+  }
+  let pickFor = null;
+  function pickImage(img) { pickFor = img; $('#file').value = ''; $('#file').click(); }
+  $('#file').addEventListener('change', async () => {
+    const f = $('#file').files[0];
+    if (!f || !pickFor) return;
+    const img = pickFor; pickFor = null;
+    try {
+      busy(true, 'Готовлю фото…');
+      const blob = await compress(f, img);
+      const base = originalBase(img);
+      const clean = base.replace(/-\d{13}$/, '').replace(/[^a-z0-9_-]/gi, '') || 'photo';
+      const old = imgEdits.get(base);
+      const ed = { path: `img/u/${clean}-${Date.now()}.jpg`, blob, url: URL.createObjectURL(blob) };
+      imgEdits.set(base, ed);
+      swapPreview(base, ed.url, old && old.url);
+      if (old) URL.revokeObjectURL(old.url);
+      update();
+      toast('Фото заменено. Не забудьте нажать «Опубликовать».');
+    } catch (err) {
+      toast('Не получилось открыть это фото. Попробуйте JPG или PNG.', true);
+    } finally { busy(false); }
+  });
+  async function compress(file, img) {
+    let bmp;
+    try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+    catch (_) { bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); }); }
+    const w = bmp.width, h = bmp.height;
+    const big = img.closest('.hero') ? 2560 : 1800;
+    const k = Math.min(1, big / Math.max(w, h));
+    const c = document.createElement('canvas');
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', 0.86));
+  }
+  function swapPreview(base, url, oldUrl) {
+    if (!fd) return;
+    fd.querySelectorAll('picture source[srcset], img[src]').forEach(el => {
+      const attr = el.tagName === 'SOURCE' ? 'srcset' : 'src';
+      const v = el.getAttribute(attr);
+      if (baseOf(v) !== base && !(oldUrl && v === oldUrl)) return;
+      el.setAttribute(attr, url);
+      if (el.tagName === 'SOURCE') el.removeAttribute('type');
+    });
+  }
+
+  /* ===== описания услуг ===== */
+  let infoId = null;
+  const dlg = $('#dlg'), dlgBody = $('#dlgBody');
+  function openInfo(id) {
+    const tpl = fd.getElementById('info-' + id);
+    if (!tpl) return;
+    infoId = id;
+    dlgBody.innerHTML = infoEdits.has(id) ? infoEdits.get(id) : tpl.innerHTML;
+    dlg.hidden = false;
+    dlgBody.focus();
+  }
+  function closeInfo() { dlg.hidden = true; infoId = null; }
+  $('#dlgCancel').addEventListener('click', closeInfo);
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeInfo(); });
+  $('#dlgOk').addEventListener('click', () => {
+    const tpl = fd.getElementById('info-' + infoId);
+    const html = cleanHtml(dlgBody.innerHTML);
+    if (tpl && html !== tpl.innerHTML) { infoEdits.set(infoId, html); tpl.innerHTML = html; update(); }
+    closeInfo();
+  });
+  dlgBody.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+  dlgBody.addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo(); });
+
+  /* ===== жирный ===== */
+  $('#boldBtn').addEventListener('mousedown', e => e.preventDefault());
+  $('#boldBtn').addEventListener('click', () => {
+    if (!dlg.hidden) { document.execCommand('bold'); return; }
+    if (!fd) return;
+    const sel = fw.getSelection();
+    const node = sel && sel.anchorNode;
+    const el = node && (node.nodeType === 1 ? node : node.parentElement);
+    if (!el || !el.closest('[data-e]') || sel.isCollapsed) { toast('Сначала выделите слова в тексте'); return; }
+    fd.execCommand('bold');
+  });
+
+  /* ===== состояние ===== */
+  const count = () => textEdits.size + infoEdits.size + imgEdits.size;
+  function update() {
+    const n = count();
+    $('#status').innerHTML = n ? `Не опубликовано: <b>${n}</b>` : 'Нет изменений';
+    $('#publishBtn').disabled = !n;
+    $('#resetBtn').disabled = !n;
+  }
+  function clearEdits() {
+    textEdits.clear(); infoEdits.clear();
+    imgEdits.forEach(e => URL.revokeObjectURL(e.url)); imgEdits.clear();
+    if (fd) fd.querySelectorAll('.ak-dirty').forEach(el => el.classList.remove('ak-dirty'));
+    update();
+  }
+  $('#resetBtn').addEventListener('click', () => {
+    if (!confirm('Сбросить все неопубликованные изменения?')) return;
+    clearEdits(); start();
+  });
+  addEventListener('beforeunload', e => { if (count()) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ===== публикация ===== */
+  function cleanHtml(html) {
+    const t = document.createElement('template');
+    t.innerHTML = html;
+    t.content.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    t.content.querySelectorAll('.ak-dirty').forEach(el => el.classList.remove('ak-dirty'));
+    t.content.querySelectorAll('font, span[style]:not([class])').forEach(el => el.replaceWith(...el.childNodes));
+    t.content.querySelectorAll('strong').forEach(el => { const b = document.createElement('b'); b.append(...el.childNodes); el.replaceWith(b); });
+    t.content.querySelectorAll('div:not([class])').forEach(el => { el.before(document.createElement('br')); el.replaceWith(...el.childNodes); });
+    return t.innerHTML.replace(/^(\s*<br>)+/, '').replace(/(<br>\s*)+$/, '').replace(/&nbsp;/g, ' ');
+  }
+  const digits = s => (s || '').replace(/\D/g, '');
+  function syncRows(doc) {
+    // название и цена услуги → данные кнопки «Записаться»
+    doc.querySelectorAll('.svc, .mini').forEach(row => {
+      const nameEl = row.querySelector('.svc__name, .mini__row h4');
+      const priceEl = row.querySelector('.svc__price');
+      const name = nameEl ? nameEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      const price = priceEl ? digits(priceEl.textContent) : '';
+      row.querySelectorAll('[data-book]').forEach(b => { if (name) b.setAttribute('data-book', name); if (price) b.setAttribute('data-price', price); });
+      const ib = row.querySelector('.info-btn');
+      if (ib && name) ib.setAttribute('aria-label', 'Подробнее: ' + name);
+    });
+  }
+  const toBase64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+
+  $('#publishBtn').addEventListener('click', publish);
+  async function publish() {
+    if (!count()) return;
+    busy(true, 'Публикую…');
+    try {
+      const ref = await ghJson(`/git/ref/heads/${CFG.branch}`);
+      const head = ref.object.sha;
+      const commit = await ghJson(`/git/commits/${head}`);
+      const doc = new DOMParser().parseFromString(await loadSource(), 'text/html');
+
+      for (const [id, el] of textEdits) {
+        const t = doc.querySelector(`[data-e="${id}"]`);
+        if (t) t.innerHTML = cleanHtml(el.innerHTML);
+      }
+      for (const [id, html] of infoEdits) {
+        const t = doc.getElementById('info-' + id);
+        if (t) t.innerHTML = html;
+      }
+      const tree = [];
+      for (const [base, ed] of imgEdits) {
+        busy(true, 'Загружаю фото…');
+        const blob = await post('/git/blobs', { content: await toBase64(ed.blob), encoding: 'base64' });
+        tree.push({ path: ed.path, mode: '100644', type: 'blob', sha: blob.sha });
+        doc.querySelectorAll('source[srcset], img[src], link[rel="preload"][as="image"]').forEach(el => {
+          const attr = el.tagName === 'SOURCE' ? 'srcset' : el.tagName === 'LINK' ? 'href' : 'src';
+          if (baseOf(el.getAttribute(attr)) !== base) return;
+          el.setAttribute(attr, ed.path);
+          if (el.tagName === 'SOURCE') el.removeAttribute('type');
+        });
+        doc.querySelectorAll('[data-diploma]').forEach(el => { if (baseOf(el.dataset.diploma) === base) el.setAttribute('data-diploma', ed.path); });
+      }
+      syncRows(doc);
+      busy(true, 'Публикую…');
+      const html = '<!doctype html>\n' + doc.documentElement.outerHTML + '\n';
+      tree.push({ path: CFG.file, mode: '100644', type: 'blob', content: html });
+      const newTree = await post('/git/trees', { base_tree: commit.tree.sha, tree });
+      const parts = [textEdits.size && `тексты: ${textEdits.size}`, infoEdits.size && `описания: ${infoEdits.size}`, imgEdits.size && `фото: ${imgEdits.size}`].filter(Boolean).join(', ');
+      const c = await post('/git/commits', { message: 'Правки через редактор сайта (' + parts + ')', tree: newTree.sha, parents: [head] });
+      await post(`/git/refs/heads/${CFG.branch}`, { sha: c.sha }, 'PATCH');
+      textEdits.clear(); infoEdits.clear(); imgEdits.clear();
+      fd.querySelectorAll('.ak-dirty').forEach(el => el.classList.remove('ak-dirty'));
+      update();
+      toast('Опубликовано ✓ Сайт обновится через 1–2 минуты.');
+    } catch (err) {
+      if (err.message !== '401') toast('Не удалось опубликовать: ' + err.message + '. Попробуйте ещё раз.', true);
+    } finally { busy(false); }
+  }
+
+  /* ===== вид: компьютер / телефон ===== */
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('is-on', x === b));
+    layout();
+  }));
+  function layout() {
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    stage.classList.toggle('is-mob', mode === 'mob');
+    let W, H, k;
+    if (mode === 'mob') {
+      const narrow = sw < 860;
+      W = narrow ? Math.max(360, Math.min(430, sw)) : 390;
+      const avail = narrow ? sh : sh - 32;
+      k = narrow ? sw / W : Math.min(1, (sw - 40) / W, avail / 700);
+      H = narrow ? avail / k : Math.max(560, Math.min(844, avail / k));
+    } else {
+      W = Math.max(1280, sw);
+      k = Math.min(1, sw / W);
+      H = sh / k;
+    }
+    iframe.style.width = W + 'px'; iframe.style.height = H + 'px';
+    iframe.style.transform = k < 1 ? `scale(${k})` : '';
+    frame.style.width = W * k + 'px'; frame.style.height = H * k + 'px';
+  }
+  addEventListener('resize', layout);
+
+  /* ===== мелочи ===== */
+  let toastT = 0;
+  function toast(msg, err) {
+    const t = $('#toast'); t.textContent = msg; t.classList.toggle('is-err', !!err); t.classList.add('is-on');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('is-on'), err ? 7000 : 4200);
+  }
+  function busy(on, text) { $('#busy').hidden = !on; if (text) $('#busyText').textContent = text; }
+
+  if (innerWidth < 860) {
+    mode = 'mob';
+    document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('is-on', x.dataset.mode === 'mob'));
+  }
+  if (token) start(); else showLogin();
+})();
+</script>
+</body>
+</html>
