@@ -2,7 +2,7 @@
 
 Статичный сайт (HTML + CSS + JS, без сборщиков).
 
-**Хостинг — Yandex Object Storage.** GitHub хранит код и принимает правки из редактора; при каждом изменении ветки `claude/site-v1` GitHub Actions (`.github/workflows/deploy-yandex.yml`) сам выкладывает сайт в бакет. Нужны секреты репозитория `YC_ACCESS_KEY_ID`, `YC_SECRET_ACCESS_KEY`, `YC_BUCKET`. Ручной запуск: Actions → «Выкладка в Яндекс» → Run workflow.
+**Хостинг — GitHub Pages** (ветка `claude/site-v1`, корень), домен anastasiyapsy.ru. Правки из редактора `/admin/` попадают на сайт сами через 1–2 минуты.
 
 ## Структура
 - `index.html` — главная. **Главный источник:** её правит Анастасия через редактор `/admin/`
