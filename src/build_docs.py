@@ -63,7 +63,7 @@ body = render(parse(pl[start:]))
 (ROOT / "docs/privacy.html").write_text(PAGE.format(
     title="Политика в отношении обработки персональных данных",
     meta="Утверждено: Кравченко Анастасия Александровна, ИНН 910610891327 · редакция от 25 января 2026 года",
-    sub="<p class='doc__sub'>(конфиденциальность) пользователей сайта kravchenkoa.ru</p>", body=body), encoding="utf-8")
+    sub="<p class='doc__sub'>(конфиденциальность) пользователей сайта anastasiyapsy.ru</p>", body=body), encoding="utf-8")
 
 # --- согласие (без паспортных данных и домашнего адреса) ---
 cl = lines("consent")

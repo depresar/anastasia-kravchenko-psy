@@ -5,7 +5,7 @@
 # Нужны секреты репозитория (Settings → Secrets and variables → Actions):
 #   YC_ACCESS_KEY_ID      — идентификатор статического ключа сервисного аккаунта
 #   YC_SECRET_ACCESS_KEY  — секретный ключ
-#   YC_BUCKET             — имя бакета (равно домену, например kravchenkoa.ru)
+#   YC_BUCKET             — имя бакета (равно домену, например anastasiyapsy.ru)
 name: Выкладка в Яндекс
 
 on:
@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p out
           cp -r index.html 404.html admin css docs fonts img js \
-                favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png site.webmanifest out/
+                favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png site.webmanifest robots.txt sitemap.xml out/
 
       - name: Выгрузка
         working-directory: out
