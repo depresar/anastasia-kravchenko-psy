@@ -52,7 +52,34 @@
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
-  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+  /* ---------- плавный скролл (компьютер: колесо и тачпад; на телефоне — родной скролл) ---------- */
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const inEditor = location.protocol === 'about:'; // сайт открыт внутри редактора /admin/
+  const lenis = (window.Lenis && fine && !reduce && !inEditor)
+    ? new Lenis({ lerp: 0.14, wheelMultiplier: 1, smoothWheel: true, prevent: n => !!(n.closest && n.closest('.modal__box, .pop, .mmenu')) })
+    : null;
+  if (lenis) {
+    const tick = t => { lenis.raf(t); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    // пока открыт прелоадер, меню или модалка — страница стоит на месте
+    const sync = () => (body.classList.contains('is-loading') || body.classList.contains('is-locked')) ? lenis.stop() : lenis.start();
+    new MutationObserver(sync).observe(body, { attributes: true, attributeFilter: ['class'] });
+    sync();
+    // ссылки на разделы (#about и т.п.) — тем же плавным движением
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented) return;
+      const id = a.getAttribute('href');
+      if (id.length < 2) return;
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      setTimeout(() => lenis.scrollTo(el, { duration: 1.1, force: true }), 0);
+      history.replaceState(null, '', id);
+    });
+  }
+  const scrollToTop = () => lenis ? lenis.scrollTo(0, { duration: 1.2, force: true }) : scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  toTop.addEventListener('click', scrollToTop);
 
   /* активный пункт меню */
   const navLinks = $$('.header__nav a');
@@ -112,7 +139,7 @@
     });
   };
   const loop = () => {
-    cur += (target - cur) * 0.12;
+    cur += (target - cur) * (lenis ? 0.22 : 0.12);
     if (Math.abs(target - cur) < 0.0005) cur = target;
     paint(cur);
     raf = cur !== target ? requestAnimationFrame(loop) : 0;
