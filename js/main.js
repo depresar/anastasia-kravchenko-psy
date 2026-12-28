@@ -191,7 +191,7 @@
   // оплата через Продамус: ссылка собирается из названия и цены услуги
   const PAY = 'https://anastasiyakravchenko.payform.ru/';
   const payUrl = (name, price) => PAY + '?' + new URLSearchParams({
-    'products[0][name]': name, 'products[0][price]': String(price), 'products[0][quantity]': '1',
+    'products[0][name]': name, 'products[0][price]': String(price), 'products[0][quantity]': '1', do: 'pay',
   }).toString();
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-book]');
