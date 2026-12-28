@@ -329,6 +329,10 @@ body.is-ready .hero-in{opacity:1;transform:none}
 .modal__body dt{color:var(--ink)}
 .modal__tag{display:inline-block;background:var(--blue-soft);border-radius:100px;padding:7px 12px;font:500 11px/1 var(--f-text);color:var(--plum);margin-bottom:14px}
 .modal__actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.book__pay{margin-top:24px}
+.book__pay + .modal__actions{margin-top:10px}
+.book__pay p{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.book__pay p a{color:var(--plum);border-bottom:1px solid var(--line)}
 .modal__actions .btn{flex:1 1 200px}
 .book__price{font:700 18px/1 var(--f-head);margin:4px 0 18px;color:var(--ink)}
 .book__steps{counter-reset:s;list-style:none;padding:0;margin:0 0 6px}

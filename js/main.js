@@ -188,6 +188,11 @@
 
   /* запись на услугу */
   const fmt = n => Number(n).toLocaleString('ru-RU') + ' ₽';
+  // оплата через Продамус: ссылка собирается из названия и цены услуги
+  const PAY = 'https://anastasiyakravchenko.payform.ru/';
+  const payUrl = (name, price) => PAY + '?' + new URLSearchParams({
+    'products[0][name]': name, 'products[0][price]': String(price), 'products[0][quantity]': '1',
+  }).toString();
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-book]');
     if (!b) return;
@@ -201,8 +206,12 @@
       <ol class="book__steps">
         <li>Нажмите «Написать в Telegram» — текст заявки скопируется автоматически, просто вставьте его в сообщение.</li>
         <li>Я отвечу, расскажу детали и предложу удобное время.</li>
-        <li>Оплата — после согласования, по договору оферты.</li>
+        <li>Оплатить можно сразу онлайн или после согласования — по договору оферты.</li>
       </ol>
+      ${price ? `<div class="book__pay">
+        <a class="btn btn--plum btn--wide" href="${payUrl(name, price)}" target="_blank" rel="noopener">Оплатить онлайн · ${fmt(price)}</a>
+        <p>Безопасная оплата картой или СБП через Продамус. Нажимая «Оплатить», вы принимаете условия <a href="docs/offer.html" target="_blank">договора оферты</a>.</p>
+      </div>` : ''}
       <div class="modal__actions">
         <a class="btn btn--blue" href="${TG}" target="_blank" rel="noopener" data-copy="${msg.replace(/"/g, '&quot;')}">Написать в Telegram</a>
         <button class="btn btn--ghost" data-copy="${msg.replace(/"/g, '&quot;')}" data-copy-only>Скопировать текст</button>
